@@ -15,5 +15,5 @@ Analysis and design only: no implementation or back end.
 | `spec/` | Project specification and rubric |
 
 ## GUI prototype
-Live: `https://<Norah1sa1>.github.io/<pmu-boc-ms>/` (enable GitHub Pages: Settings → Pages → Branch `main`, folder `/root`).
+Live: `https://norah1sa1.github.io/pmu-boc-ms/` (enable GitHub Pages: Settings → Pages → Branch `main`, folder `/root`).
 Or open `index.html` locally (internet needed for fonts/Tailwind CDN).
