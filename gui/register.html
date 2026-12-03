@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — PMU Bank of Clothes Management System (BoC-MS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#1B365D',
+        'brand-teal': '#2A9D8F',
+        'primary': '#002046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B365D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#006A60',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B4FFF2',
+        'on-secondary-container': '#003731',
+        'tertiary': '#321C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDE',
+        'on-tertiary-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8FAFC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'surface-container-highest': '#D3DCE8',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EC',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AEC7F7',
+        'shadow': '#0B1C30',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[dir="rtl"] body {
+      font-family: "IBM Plex Sans Arabic", "Instrument Sans", sans-serif;
+    }
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-display {
+      font-family: "IBM Plex Sans Arabic", "Mulish", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Minimal Auth Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 4.5C12 3.67157 12.6716 3 13.5 3C14.3284 3 15 3.67157 15 4.5C15 5.15 14.58 5.7 14 5.91V7.2L20.4 11.47C21.05 11.9 20.74 12.92 19.96 12.92H4.04C3.26 12.92 2.95 11.9 3.6 11.47L10 7.2V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M6 13V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p class="font-headline text-title-md text-on-surface leading-tight truncate" data-i18n="appName">PMU Bank of Clothes</p>
+        <p class="font-body text-body-sm text-on-surface-variant truncate" data-i18n="appSub">Management System (BoC-MS)</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="sign-in.html" class="font-label text-label-md text-primary hover:underline hidden sm:inline" data-i18n="headerSignIn">Sign In</a>
+      <button id="lang-toggle" type="button" class="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant text-on-surface px-3 py-1.5 rounded font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" aria-label="Switch language between English and Arabic">
+        <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">translate</span>
+        <span id="lang-label">العربية</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Registration Container -->
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-6 sm:p-10 flex flex-col gap-6">
+
+      <header class="flex flex-col gap-1 border-b border-outline-variant pb-4">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="regTitle">Create your BoC-MS account</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-i18n="regSubtitle">Register as a PMU student, eligible visitor, or clothing donor.</p>
+      </header>
+
+      <form id="register-form" class="flex flex-col gap-5" novalidate>
+
+        <!-- Full Name & Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-i18n="fullNameLabel">Full name</span>
+            <input type="text" required placeholder="Noura Al-Qahtani" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-i18n="emailLabel">Email address</span>
+            <input type="email" required placeholder="name@pmu.edu.sa" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- User Type Selector -->
+        <fieldset class="flex flex-col gap-2">
+          <legend class="font-label text-label-md text-on-surface mb-1" data-i18n="userTypeLabel">Account type</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="user-type-card cursor-pointer border border-primary bg-surface-container-low rounded p-3 flex items-center gap-2.5 transition-colors duration-state-change">
+              <input type="radio" name="userType" value="student" checked class="text-primary focus:ring-primary">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">school</span>
+              <span class="font-label text-label-md text-on-surface" data-i18n="typeStudent">Student</span>
+            </label>
+
+            <label class="user-type-card cursor-pointer border border-outline-variant bg-surface-container-lowest rounded p-3 flex items-center gap-2.5 hover:bg-surface-container-low transition-colors duration-state-change">
+              <input type="radio" name="userType" value="visitor" class="text-primary focus:ring-primary">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">person</span>
+              <span class="font-label text-label-md text-on-surface" data-i18n="typeVisitor">Visitor</span>
+            </label>
+
+            <label class="user-type-card cursor-pointer border border-outline-variant bg-surface-container-lowest rounded p-3 flex items-center gap-2.5 hover:bg-surface-container-low transition-colors duration-state-change">
+              <input type="radio" name="userType" value="donor" class="text-primary focus:ring-primary">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">volunteer_activism</span>
+              <span class="font-label text-label-md text-on-surface" data-i18n="typeDonor">Donor</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- University ID (Shown ONLY for Students) -->
+        <div id="university-id-wrapper" class="flex flex-col gap-1.5">
+          <label for="university-id" class="font-label text-label-md text-on-surface" data-i18n="uniIdLabel">PMU University ID</label>
+          <input id="university-id" type="text" inputmode="numeric" placeholder="e.g., 202301482" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant" data-i18n="uniIdHint">Required for PMU students to verify eligibility and fair quota.</span>
+        </div>
+
+        <!-- Password & Confirmation -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-i18n="passwordLabel">Password</span>
+            <input id="reg-password" type="password" required placeholder="Create password" data-i18n-placeholder="passwordPlaceholder" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-i18n="confirmLabel">Confirm password</span>
+            <input id="reg-confirm" type="password" required placeholder="Re-enter password" data-i18n-placeholder="confirmPlaceholder" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Password Rules Checklist -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-3.5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div id="rule-length" class="flex items-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm" data-i18n="ruleLength">Minimum 8 characters</span>
+          </div>
+          <div id="rule-number" class="flex items-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm" data-i18n="ruleNumber">At least one number (0-9)</span>
+          </div>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <label class="inline-flex items-start gap-2.5 cursor-pointer">
+          <input id="terms-checkbox" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary">
+          <span class="font-body text-body-md text-on-surface" data-i18n="termsText">
+            I agree to the PMU Bank of Clothes Privacy Policy and Fair-Use Guidelines.
+          </span>
+        </label>
+
+        <!-- Submit Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" data-i18n="btnCreate">Create Account</span>
+          </button>
+
+          <p class="font-body text-body-md text-on-surface-variant">
+            <span data-i18n="alreadyHave">Already registered?</span>
+            <a href="sign-in.html" class="font-label text-label-md text-primary hover:underline ms-1" data-i18n="signInLink">Sign In</a>
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <footer class="py-4 px-6 text-center">
+    <p class="font-body text-body-sm text-on-surface-variant" data-i18n="footerCopy">
+      PMU Bank of Clothes Management System • Student Affairs &amp; Community Service
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          appName: "PMU Bank of Clothes",
+          appSub: "Management System (BoC-MS)",
+          headerSignIn: "Sign In",
+          regTitle: "Create your BoC-MS account",
+          regSubtitle: "Register as a PMU student, eligible visitor, or clothing donor.",
+          fullNameLabel: "Full name",
+          emailLabel: "Email address",
+          userTypeLabel: "Account type",
+          typeStudent: "Student",
+          typeVisitor: "Visitor",
+          typeDonor: "Donor",
+          uniIdLabel: "PMU University ID",
+          uniIdHint: "Required for PMU students to verify eligibility and fair quota.",
+          passwordLabel: "Password",
+          passwordPlaceholder: "Create password",
+          confirmLabel: "Confirm password",
+          confirmPlaceholder: "Re-enter password",
+          ruleLength: "Minimum 8 characters",
+          ruleNumber: "At least one number (0-9)",
+          termsText: "I agree to the PMU Bank of Clothes Privacy Policy and Fair-Use Guidelines.",
+          btnCreate: "Create Account",
+          alreadyHave: "Already registered?",
+          signInLink: "Sign In",
+          footerCopy: "PMU Bank of Clothes Management System • Student Affairs & Community Service"
+        },
+        ar: {
+          appName: "بنك الملابس بجامعة الأمير محمد بن فهد",
+          appSub: "نظام إدارة التبرعات (BoC-MS)",
+          headerSignIn: "تسجيل الدخول",
+          regTitle: "إنشاء حساب جديد في النظام",
+          regSubtitle: "سجل كطالب في الجامعة، زائر مؤهل، أو متبرع بالملابس.",
+          fullNameLabel: "الاسم الكامل",
+          emailLabel: "البريد الإلكتروني",
+          userTypeLabel: "نوع الحساب",
+          typeStudent: "طالب",
+          typeVisitor: "زائر",
+          typeDonor: "متبرع",
+          uniIdLabel: "الرقم الجامعي (PMU)",
+          uniIdHint: "مطلوب لطلاب الجامعة للتحقق من الأهلية والحصة العادلة.",
+          passwordLabel: "كلمة المرور",
+          passwordPlaceholder: "أنشئ كلمة مرور",
+          confirmLabel: "تأكيد كلمة المرور",
+          confirmPlaceholder: "أعد إدخال كلمة المرور",
+          ruleLength: "8 أحرف على الأقل",
+          ruleNumber: "رقم واحد على الأقل (0-9)",
+          termsText: "أوافق على سياسة الخصوصية وإرشادات الاستخدام العادل لبنك الملابس.",
+          btnCreate: "إنشاء الحساب",
+          alreadyHave: "لديك حساب بالفعل؟",
+          signInLink: "تسجيل الدخول",
+          footerCopy: "نظام إدارة بنك الملابس PMU • شؤون الطلاب وخدمة المجتمع"
+        }
+      };
+
+      let currentLang = "en";
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("lang-toggle");
+      const langLabel = document.getElementById("lang-label");
+
+      langToggle.addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "ar" : "en";
+        htmlEl.setAttribute("lang", currentLang);
+        htmlEl.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+        langLabel.textContent = currentLang === "ar" ? "English" : "العربية";
+        const dict = translations[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+      });
+
+      const uniIdWrapper = document.getElementById("university-id-wrapper");
+      const uniIdInput = document.getElementById("university-id");
+      const typeRadios = document.querySelectorAll('input[name="userType"]');
+      const typeCards = document.querySelectorAll(".user-type-card");
+
+      typeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const isStudent = radio.value === "student";
+          uniIdWrapper.classList.toggle("hidden", !isStudent);
+          uniIdInput.required = isStudent;
+
+          typeCards.forEach((card) => {
+            const checked = card.querySelector("input").checked;
+            card.classList.toggle("border-primary", checked);
+            card.classList.toggle("bg-surface-container-low", checked);
+            card.classList.toggle("border-outline-variant", !checked);
+            card.classList.toggle("bg-surface-container-lowest", !checked);
+          });
+        });
+      });
+
+      const pwdInput = document.getElementById("reg-password");
+      const ruleLength = document.getElementById("rule-length");
+      const ruleNumber = document.getElementById("rule-number");
+
+      pwdInput.addEventListener("input", () => {
+        const val = pwdInput.value;
+        const hasLen = val.length >= 8;
+        const hasNum = /\d/.test(val);
+        ruleLength.classList.toggle("text-success", hasLen);
+        ruleLength.classList.toggle("text-on-surface-variant", !hasLen);
+        ruleNumber.classList.toggle("text-success", hasNum);
+        ruleNumber.classList.toggle("text-on-surface-variant", !hasNum);
+      });
+
+      document.getElementById("register-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.location.href = "../auth-email-verified/EmailVerified.html";
+      });
+    })();
+  </script>
+
+
+</body></html>

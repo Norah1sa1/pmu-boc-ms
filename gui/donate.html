@@ -1,0 +1,722 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Clothing — PMU Bank of Clothes Management System (BoC-MS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#1B365D',
+        'brand-teal': '#2A9D8F',
+        'primary': '#002046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B365D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#006A60',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B4FFF2',
+        'on-secondary-container': '#003731',
+        'tertiary': '#321C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDE',
+        'on-tertiary-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8FAFC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'surface-container-highest': '#D3DCE8',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EC',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AEC7F7',
+        'shadow': '#0B1C30',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[dir="rtl"] body {
+      font-family: "IBM Plex Sans Arabic", "Instrument Sans", sans-serif;
+    }
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-display {
+      font-family: "IBM Plex Sans Arabic", "Mulish", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-scrim/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Shell Parity) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 start-0 z-40 w-64 bg-surface-container-lowest border-e border-outline-variant min-h-[1024px] flex flex-col justify-between transform -translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline-variant">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4.5C12 3.67157 12.6716 3 13.5 3C14.3284 3 15 3.67157 15 4.5C15 5.15 14.58 5.7 14 5.91V7.2L20.4 11.47C21.05 11.9 20.74 12.92 19.96 12.92H4.04C3.26 12.92 2.95 11.9 3.6 11.47L10 7.2V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M6 13V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-on-surface leading-tight truncate" data-i18n="brandTitle">PMU BoC-MS</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-i18n="brandSubtitle">Bank of Clothes</p>
+          </div>
+        </div>
+
+        <!-- Role Indicator -->
+        <div class="px-4 pt-5 pb-2">
+          <div class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">volunteer_activism</span>
+              <span class="font-label text-label-md text-on-surface truncate" data-i18n="roleLabel">Donor Portal</span>
+            </div>
+            <span class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full shrink-0">PMU</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="px-3 py-3 flex flex-col gap-1" aria-label="Primary Navigation">
+          <a href="catalog.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+            <span data-i18n="navCatalog">Browse Catalog</span>
+          </a>
+          <a href="request-distribution.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-i18n="navRequests">My Requests</span>
+            </span>
+            <span class="font-mono text-label-sm bg-surface-container text-on-surface px-2 py-0.5 rounded-full tabular-nums">2</span>
+          </a>
+          <a href="request-distribution.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+            <span data-i18n="navPickups">Pickup Schedule</span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+          <p class="px-3 py-1 font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-i18n="navOtherPortals">Other Portals</p>
+
+          <a href="#donate" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span data-i18n="navDonate">Donate Clothing</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="navStaff">Staff Inventory</span>
+          </a>
+          <a href="sign-in.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span>Sign Out</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Drop-off Desk Footer -->
+      <div class="p-4 border-t border-outline-variant bg-surface">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+          <div>
+            <p class="font-label text-label-md text-on-surface" data-i18n="dropoffFooterTitle">Donation Drop-off Desk</p>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance" data-i18n="dropoffFooterDesc">Student Affairs Wing B • Ground Floor</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar (Shell Parity) -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="menu-toggle" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex items-center w-full max-w-md">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute start-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Search your donations or reference ID..." data-i18n-placeholder="searchPlaceholder" class="w-full bg-surface border border-outline-variant rounded ps-10 pe-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="lang-toggle" type="button" class="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant text-on-surface px-3 py-1.5 rounded font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" aria-label="Switch language between English and Arabic">
+            <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">translate</span>
+            <span id="lang-label">العربية</span>
+          </button>
+
+          <div class="hidden md:flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-i18n="donorBadge">Verified Donor</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 ps-2 border-s border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              KA
+            </div>
+            <div class="hidden sm:block text-start">
+              <p class="font-label text-label-md text-on-surface leading-tight" data-i18n="userName">Khalid Al-Mansoor</p>
+              <p class="font-body text-body-sm text-on-surface-variant leading-tight" data-i18n="userMeta">PMU Faculty Donor</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface" data-i18n="pageTitle">
+              Submit Clothing Donation
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-i18n="pageDesc">
+              Describe the garments you are donating and choose a convenient campus drop-off slot. Clean, wearable items help PMU students and visitors immediately.
+            </p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md px-4 py-3 flex items-center gap-3 shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">inventory</span>
+            <div>
+              <p class="font-label text-label-md text-on-surface tabular-nums" data-i18n="impactCount">6 Items Donated</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-i18n="impactSub">This academic semester</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Grid: Donation Form + Guidelines / Confirmation -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Donation Form (or Confirmation Card after submit) -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- Confirmation Card (Hidden until Submit Donation) -->
+            <section id="confirmation-card" class="hidden bg-surface-container-lowest border border-secondary rounded-md p-6 sm:p-8 shadow-sm flex-col gap-6" aria-live="polite">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant pb-5">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+                  </div>
+                  <div>
+                    <h2 class="font-headline text-headline-md text-on-surface" data-i18n="confTitle">Donation Submitted Successfully</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-i18n="confSub">Thank you for supporting the PMU Bank of Clothes.</p>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center font-label text-label-md bg-warning-container text-on-warning-container px-3 py-1 rounded-full" data-i18n="statusPending">Pending</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-surface-container-low border border-outline-variant rounded-md p-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-i18n="confRefLabel">Reference Number</span>
+                  <span id="conf-ref-number" class="font-mono text-title-md text-primary tabular-nums">DON-2026-4819</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-i18n="confItemLabel">Item &amp; Quantity</span>
+                  <span id="conf-item-summary" class="font-label text-label-lg text-on-surface">Navy Oxford Shirt (×2)</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-i18n="confApptLabel">Drop-off Appointment</span>
+                  <span id="conf-appt-summary" class="font-label text-label-lg text-on-surface tabular-nums">Dec 4, 2026 • 10:00 AM</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="font-body text-body-sm text-on-surface-variant" data-i18n="confLocation">
+                  Drop-off location: Student Affairs Wing B, Ground Floor Reception Desk.
+                </p>
+                <button id="donate-another-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-i18n="btnAnother">Submit Another Donation</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Donation Submission Form -->
+            <form id="donation-form" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+
+              <div class="border-b border-outline-variant pb-4">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="sectionItemDetails">Garment Details</h2>
+              </div>
+
+              <!-- Item Name & Category -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="itemNameLabel">Item name</span>
+                  <input id="item-name" type="text" required placeholder="e.g., Navy Cotton Blazer" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="categoryLabel">Category</span>
+                  <select id="item-category" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="Shirts" data-i18n="catShirts">Shirts</option>
+                    <option value="Trousers" data-i18n="catTrousers">Trousers</option>
+                    <option value="Jackets" data-i18n="catJackets">Jackets</option>
+                    <option value="Dresses" data-i18n="catDresses">Dresses</option>
+                    <option value="Shoes" data-i18n="catShoes">Shoes</option>
+                    <option value="Accessories" data-i18n="catAccessories">Accessories</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Size, Gender, Condition, Quantity -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="sizeLabel">Size</span>
+                  <select id="item-size" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="genderLabel">Gender</span>
+                  <select id="item-gender" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="Male" data-i18n="genMale">Male</option>
+                    <option value="Female" data-i18n="genFemale">Female</option>
+                    <option value="Unisex" data-i18n="genUnisex">Unisex</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="conditionLabel">Condition</span>
+                  <select id="item-condition" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option value="New" data-i18n="condNew">New</option>
+                    <option value="Excellent" selected data-i18n="condExcellent">Excellent</option>
+                    <option value="Good" data-i18n="condGood">Good</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="qtyLabel">Quantity</span>
+                  <input id="item-qty" type="number" min="1" max="20" value="1" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+
+              <!-- Optional Photo Upload -->
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="photoLabel">Optional item photo</span>
+                <label class="border border-dashed border-outline-variant bg-surface rounded-md p-5 flex flex-col sm:flex-row items-center justify-center gap-3 cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">add_a_photo</span>
+                  <div class="text-center sm:text-start">
+                    <p id="photo-filename" class="font-label text-label-md text-on-surface text-balance" data-i18n="photoPrompt">Click to upload a photo (JPG or PNG, max 5MB)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-i18n="photoHint">Helps staff pre-verify condition before drop-off.</p>
+                  </div>
+                  <input id="item-photo" type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+
+              <div class="border-t border-outline-variant pt-5">
+                <h2 class="font-headline text-headline-sm text-on-surface mb-4" data-i18n="sectionDropoff">Drop-off Appointment</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface" data-i18n="dateLabel">Preferred drop-off date</span>
+                    <input id="dropoff-date" type="date" value="2026-12-04" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface" data-i18n="timeLabel">Preferred time slot</span>
+                    <select id="dropoff-time" required class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                      <option value="09:00 AM – 10:30 AM">09:00 AM – 10:30 AM</option>
+                      <option value="10:30 AM – 12:00 PM" selected>10:30 AM – 12:00 PM</option>
+                      <option value="01:00 PM – 02:30 PM">01:00 PM – 02:30 PM</option>
+                      <option value="02:30 PM – 04:00 PM">02:30 PM – 04:00 PM</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="notesLabel">Additional notes (optional)</span>
+                <textarea id="item-notes" rows="3" placeholder="Mention fabric type, brand, or special care instructions..." data-i18n-placeholder="notesPlaceholder" class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+              </label>
+
+              <!-- Submit Action -->
+              <div class="pt-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 border-t border-outline-variant">
+                <button type="reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest text-primary border border-outline-variant px-5 py-2.5 rounded font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" data-i18n="btnClear">Clear Form</span>
+                </button>
+
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+                  <span data-design-text-token="label-lg" data-i18n="btnSubmit">Submit Donation</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Donation Guidelines & Recent Submissions -->
+          <aside class="lg:col-span-4 flex flex-col gap-5">
+            <!-- Guidelines Card -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">info</span>
+                <h2 class="font-headline text-title-md text-on-surface" data-i18n="guideTitle">Donation Guidelines</h2>
+              </header>
+              <ul class="flex flex-col gap-2.5 font-body text-body-md text-on-surface-variant">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-i18n="guide1">Garments should be freshly laundered and free of tears or stains.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-i18n="guide2">Formal and winter wear are especially helpful for students.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-i18n="guide3">All donor records remain strictly confidential.</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Recent Donations Card -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-title-md text-on-surface" data-i18n="recentTitle">Recent Donations</h2>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">2</span>
+              </header>
+
+              <div class="flex flex-col gap-3">
+                <div class="p-3 bg-surface rounded border border-outline-variant flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-on-surface truncate" data-i18n="rec1Title">Winter Wool Coat (L)</p>
+                    <p class="font-mono text-body-sm text-on-surface-variant tabular-nums">DON-2026-4102</p>
+                  </div>
+                  <span class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0" data-i18n="statusApproved">In Stock</span>
+                </div>
+
+                <div class="p-3 bg-surface rounded border border-outline-variant flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-on-surface truncate" data-i18n="rec2Title">Oxford Dress Shirts (×3)</p>
+                    <p class="font-mono text-body-sm text-on-surface-variant tabular-nums">DON-2026-3984</p>
+                  </div>
+                  <span class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full shrink-0" data-i18n="statusDistributed">Distributed</span>
+                </div>
+              </div>
+            </section>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          brandTitle: "PMU BoC-MS",
+          brandSubtitle: "Bank of Clothes",
+          roleLabel: "Donor Portal",
+          navCatalog: "Browse Catalog",
+          navRequests: "My Requests",
+          navPickups: "Pickup Schedule",
+          navOtherPortals: "Other Portals",
+          navDonate: "Donate Clothing",
+          navStaff: "Staff Inventory",
+          dropoffFooterTitle: "Donation Drop-off Desk",
+          dropoffFooterDesc: "Student Affairs Wing B • Ground Floor",
+          searchPlaceholder: "Search your donations or reference ID...",
+          donorBadge: "Verified Donor",
+          userName: "Khalid Al-Mansoor",
+          userMeta: "PMU Faculty Donor",
+          pageTitle: "Submit Clothing Donation",
+          pageDesc: "Describe the garments you are donating and choose a convenient campus drop-off slot. Clean, wearable items help PMU students and visitors immediately.",
+          impactCount: "6 Items Donated",
+          impactSub: "This academic semester",
+          sectionItemDetails: "Garment Details",
+          itemNameLabel: "Item name",
+          categoryLabel: "Category",
+          catShirts: "Shirts",
+          catTrousers: "Trousers",
+          catJackets: "Jackets",
+          catDresses: "Dresses",
+          catShoes: "Shoes",
+          catAccessories: "Accessories",
+          sizeLabel: "Size",
+          genderLabel: "Gender",
+          genMale: "Male",
+          genFemale: "Female",
+          genUnisex: "Unisex",
+          conditionLabel: "Condition",
+          condNew: "New",
+          condExcellent: "Excellent",
+          condGood: "Good",
+          qtyLabel: "Quantity",
+          photoLabel: "Optional item photo",
+          photoPrompt: "Click to upload a photo (JPG or PNG, max 5MB)",
+          photoHint: "Helps staff pre-verify condition before drop-off.",
+          sectionDropoff: "Drop-off Appointment",
+          dateLabel: "Preferred drop-off date",
+          timeLabel: "Preferred time slot",
+          notesLabel: "Additional notes (optional)",
+          notesPlaceholder: "Mention fabric type, brand, or special care instructions...",
+          btnClear: "Clear Form",
+          btnSubmit: "Submit Donation",
+          confTitle: "Donation Submitted Successfully",
+          confSub: "Thank you for supporting the PMU Bank of Clothes.",
+          statusPending: "Pending",
+          confRefLabel: "Reference Number",
+          confItemLabel: "Item & Quantity",
+          confApptLabel: "Drop-off Appointment",
+          confLocation: "Drop-off location: Student Affairs Wing B, Ground Floor Reception Desk.",
+          btnAnother: "Submit Another Donation",
+          guideTitle: "Donation Guidelines",
+          guide1: "Garments should be freshly laundered and free of tears or stains.",
+          guide2: "Formal and winter wear are especially helpful for students.",
+          guide3: "All donor records remain strictly confidential.",
+          recentTitle: "Recent Donations",
+          rec1Title: "Winter Wool Coat (L)",
+          rec2Title: "Oxford Dress Shirts (×3)",
+          statusApproved: "In Stock",
+          statusDistributed: "Distributed"
+        },
+        ar: {
+          brandTitle: "بنك الملابس PMU",
+          brandSubtitle: "نظام إدارة التبرعات",
+          roleLabel: "بوابة المتبرعين",
+          navCatalog: "تصفح الكتالوج",
+          navRequests: "طلباتي",
+          navPickups: "مواعيد الاستلام",
+          navOtherPortals: "بوابات أخرى",
+          navDonate: "تبرع بالملابس",
+          navStaff: "إدارة المخزون",
+          dropoffFooterTitle: "مكتب استلام التبرعات",
+          dropoffFooterDesc: "شؤون الطلاب • الجناح ب • الدور الأرضي",
+          searchPlaceholder: "ابحث في تبرعاتك أو رقم المرجع...",
+          donorBadge: "متبرع موثق",
+          userName: "خالد المنصور",
+          userMeta: "متبرع • هيئة التدريس",
+          pageTitle: "تقديم تبرع بالملابس",
+          pageDesc: "أدخل تفاصيل الملابس التي ترغب بالتبرع بها واختر موعداً مناسباً لتسليمها في الحرم الجامعي.",
+          impactCount: "6 قطع متبرع بها",
+          impactSub: "خلال هذا الفصل الدراسي",
+          sectionItemDetails: "تفاصيل القطعة",
+          itemNameLabel: "اسم القطعة",
+          categoryLabel: "التصنيف",
+          catShirts: "قمصان",
+          catTrousers: "بناطيل",
+          catJackets: "سترات ومعاطف",
+          catDresses: "فساتين",
+          catShoes: "أحذية",
+          catAccessories: "إكسسوارات",
+          sizeLabel: "المقاس",
+          genderLabel: "الفئة",
+          genMale: "رجالي",
+          genFemale: "نسائي",
+          genUnisex: "للجنسين",
+          conditionLabel: "الحالة",
+          condNew: "جديد",
+          condExcellent: "ممتاز",
+          condGood: "جيد",
+          qtyLabel: "الكمية",
+          photoLabel: "صورة اختيارية للقطعة",
+          photoPrompt: "اضغط لرفع صورة (JPG أو PNG، حد أقصى 5 ميجابايت)",
+          photoHint: "تساعد الموظفين في التحقق المسبق من الحالة.",
+          sectionDropoff: "موعد التسليم",
+          dateLabel: "تاريخ التسليم المفضل",
+          timeLabel: "الفترة الزمنية المفضلة",
+          notesLabel: "ملاحظات إضافية (اختياري)",
+          notesPlaceholder: "اذكر نوع القماش أو أي تعليمات عناية خاصة...",
+          btnClear: "مسح النموذج",
+          btnSubmit: "إرسال التبرع",
+          confTitle: "تم إرسال التبرع بنجاح",
+          confSub: "شكراً لدعمك بنك الملابس في جامعة الأمير محمد بن فهد.",
+          statusPending: "قيد الانتظار",
+          confRefLabel: "الرقم المرجعي",
+          confItemLabel: "القطعة والكمية",
+          confApptLabel: "موعد التسليم",
+          confLocation: "موقع التسليم: شؤون الطلاب الجناح ب، مكتب الاستقبال بالدور الأرضي.",
+          btnAnother: "تقديم تبرع آخر",
+          guideTitle: "إرشادات التبرع",
+          guide1: "يرجى التأكد من نظافة الملابس وخلوها من التلف أو البقع.",
+          guide2: "الملابس الرسمية والشتوية مطلوبة بشكل خاص للطلاب.",
+          guide3: "تبقى جميع بيانات المتبرعين سرية تماماً.",
+          recentTitle: "أحدث التبرعات",
+          rec1Title: "معطف صوف شتوي (L)",
+          rec2Title: "قمصان أكسفورد رسمية (×3)",
+          statusApproved: "متاح بالمخزون",
+          statusDistributed: "تم التوزيع"
+        }
+      };
+
+      let currentLang = "en";
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("lang-toggle");
+      const langLabel = document.getElementById("lang-label");
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const menuToggle = document.getElementById("menu-toggle");
+
+      langToggle.addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "ar" : "en";
+        htmlEl.setAttribute("lang", currentLang);
+        htmlEl.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+        langLabel.textContent = currentLang === "ar" ? "English" : "العربية";
+        const dict = translations[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+      });
+
+      function toggleDrawer(open) {
+        if (open) {
+          sidebar.classList.remove("-translate-x-full", "rtl:translate-x-full");
+          backdrop.classList.remove("hidden");
+        } else {
+          sidebar.classList.add("-translate-x-full", "rtl:translate-x-full");
+          backdrop.classList.add("hidden");
+        }
+      }
+      menuToggle.addEventListener("click", () => toggleDrawer(true));
+      backdrop.addEventListener("click", () => toggleDrawer(false));
+
+      const photoInput = document.getElementById("item-photo");
+      const photoFilename = document.getElementById("photo-filename");
+      photoInput.addEventListener("change", () => {
+        if (photoInput.files && photoInput.files[0]) {
+          photoFilename.textContent = photoInput.files[0].name;
+        }
+      });
+
+      const form = document.getElementById("donation-form");
+      const confCard = document.getElementById("confirmation-card");
+      const donateAnotherBtn = document.getElementById("donate-another-btn");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("item-name").value.trim() || "Navy Cotton Blazer";
+        const qty = document.getElementById("item-qty").value || "1";
+        const date = document.getElementById("dropoff-date").value || "2026-12-04";
+        const time = document.getElementById("dropoff-time").value || "10:30 AM – 12:00 PM";
+        const refNum = "DON-2026-" + String(Math.floor(1000 + Math.random() * 9000));
+
+        document.getElementById("conf-ref-number").textContent = refNum;
+        document.getElementById("conf-item-summary").textContent = `${name} (×${qty})`;
+        document.getElementById("conf-appt-summary").textContent = `${date} • ${time}`;
+
+        form.classList.add("hidden");
+        confCard.classList.remove("hidden");
+        confCard.classList.add("flex");
+      });
+
+      donateAnotherBtn.addEventListener("click", () => {
+        form.reset();
+        confCard.classList.add("hidden");
+        confCard.classList.remove("flex");
+        form.classList.remove("hidden");
+      });
+    })();
+  </script>
+
+
+</body></html>

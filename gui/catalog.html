@@ -1,0 +1,836 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMU Bank of Clothes Management System (BoC-MS) — Beneficiary Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#1B365D',
+        'brand-teal': '#2A9D8F',
+        'primary': '#002046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B365D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#006A60',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B4FFF2',
+        'on-secondary-container': '#003731',
+        'tertiary': '#321C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDE',
+        'on-tertiary-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8FAFC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'surface-container-highest': '#D3DCE8',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EC',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AEC7F7',
+        'shadow': '#0B1C30',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[dir="rtl"] body {
+      font-family: "IBM Plex Sans Arabic", "Instrument Sans", sans-serif;
+    }
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-display {
+      font-family: "IBM Plex Sans Arabic", "Mulish", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-scrim/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 start-0 z-40 w-64 bg-surface-container-lowest border-e border-outline-variant min-h-[1024px] flex flex-col justify-between transform -translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline-variant">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4.5C12 3.67157 12.6716 3 13.5 3C14.3284 3 15 3.67157 15 4.5C15 5.15 14.58 5.7 14 5.91V7.2L20.4 11.47C21.05 11.9 20.74 12.92 19.96 12.92H4.04C3.26 12.92 2.95 11.9 3.6 11.47L10 7.2V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M6 13V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-on-surface leading-tight truncate" data-i18n="brandTitle">PMU BoC-MS</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-i18n="brandSubtitle">Bank of Clothes</p>
+          </div>
+        </div>
+
+        <!-- Role Indicator -->
+        <div class="px-4 pt-5 pb-2">
+          <div class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">shield_person</span>
+              <span class="font-label text-label-md text-on-surface truncate" data-i18n="roleLabel">Beneficiary Portal</span>
+            </div>
+            <span class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full shrink-0" data-i18n="roleVerified">PMU</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="px-3 py-3 flex flex-col gap-1" aria-label="Primary Navigation">
+          <a href="#catalog" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+            <span data-i18n="navCatalog">Browse Catalog</span>
+          </a>
+          <a href="request-distribution.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-i18n="navRequests">My Requests</span>
+            </span>
+            <span id="sidebar-request-badge" class="font-mono text-label-sm bg-surface-container text-on-surface px-2 py-0.5 rounded-full tabular-nums">2</span>
+          </a>
+          <a href="request-distribution.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+            <span data-i18n="navPickups">Pickup Schedule</span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+          <p class="px-3 py-1 font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-i18n="navOtherPortals">Other Portals</p>
+
+          <a href="donate.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span data-i18n="navDonate">Donate Clothing</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="navStaff">Staff Inventory</span>
+          </a>
+          <a href="sign-in.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span>Sign Out</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Privacy & Campus Location Footer -->
+      <div class="p-4 border-t border-outline-variant bg-surface">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" aria-hidden="true">lock</span>
+          <div>
+            <p class="font-label text-label-md text-on-surface" data-i18n="privacyFooterTitle">Private Locker Pickup</p>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance" data-i18n="privacyFooterDesc">Student Affairs Wing B • Ground Floor</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <!-- Mobile Drawer Trigger -->
+          <button id="menu-toggle" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Search Input -->
+          <div class="relative flex items-center w-full max-w-md">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute start-3 pointer-events-none">search</span>
+            <input id="catalog-search" type="search" placeholder="Search blazers, jackets, sizes..." data-i18n-placeholder="searchPlaceholder" class="w-full bg-surface border border-outline-variant rounded ps-10 pe-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+          </div>
+        </div>
+
+        <!-- Top Right Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Language Switcher (EN / العربية) -->
+          <button id="lang-toggle" type="button" class="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant text-on-surface px-3 py-1.5 rounded font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" aria-label="Switch language between English and Arabic">
+            <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">translate</span>
+            <span id="lang-label">العربية</span>
+          </button>
+
+          <!-- Confidential Status Pill (hidden on small mobile) -->
+          <div class="hidden md:flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-i18n="privateBadge">Private Mode</span>
+          </div>
+
+          <!-- User Profile Chip -->
+          <div class="flex items-center gap-2.5 ps-2 border-s border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              NA
+            </div>
+            <div class="hidden sm:block text-start">
+              <p class="font-label text-label-md text-on-surface leading-tight" data-i18n="userName">Noura Al-Qahtani</p>
+              <p class="font-body text-body-sm text-on-surface-variant leading-tight tabular-nums" data-i18n="userMeta">ID 202301482</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Hero Welcome & Fair Quota Overview -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <div class="inline-flex items-center gap-2 self-start bg-surface-container-low border border-outline-variant px-3 py-1 rounded-full">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">volunteer_activism</span>
+              <span class="font-label text-label-md text-on-surface" data-i18n="heroEyebrow">PMU Student &amp; Visitor Support</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface text-balance" data-i18n="heroTitle">
+              Available Clothing Catalog
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-i18n="heroDesc">
+              Browse freshly inspected garments donated by the PMU community. Select items you need and reserve a private locker pickup slot at your convenience.
+            </p>
+          </div>
+
+          <!-- Simple Clothing Bank Illustration -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="bg-surface border border-outline-variant rounded-md p-4 w-full max-w-xs flex items-center gap-4">
+              <svg width="72" height="72" viewBox="0 0 80 80" fill="none" class="shrink-0" aria-hidden="true">
+                <rect width="80" height="80" rx="12" fill="#EFF4FF"></rect>
+                <path d="M40 18C40 15.7909 41.7909 14 44 14C46.2091 14 48 15.7909 48 18C48 19.86 46.73 21.42 45 21.87V25L63 36C64.4 36.85 63.8 39 62.15 39H17.85C16.2 39 15.6 36.85 17 36L35 25V23" stroke="#1B365D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M24 39L22 61C21.9 62.1 22.8 63 23.9 63H56.1C57.2 63 58.1 62.1 58 61L56 39" fill="#FFFFFF" stroke="#1B365D" stroke-width="2.5" stroke-linejoin="round"></path>
+                <path d="M32 39V48C32 49.1046 32.8954 50 34 50H46C47.1046 50 48 49.1046 48 48V39" stroke="#2A9D8F" stroke-width="2.5" stroke-linecap="round"></path>
+                <circle cx="58" cy="22" r="8" fill="#B4FFF2" stroke="#006A60" stroke-width="2"></circle>
+                <path d="M55 22L57.2 24.2L61.5 19.8" stroke="#006A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-on-surface" data-i18n="illusTitle">Quality Inspected</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-i18n="illusDesc">Cleaned, pressed, and packed discreetly for pickup.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 Glanceable Status Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch" aria-label="Account Summary">
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" data-i18n="kpiQuotaLabel">Monthly Fair Quota</h2>
+              <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">balance</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span id="quota-remaining" class="font-headline text-headline-lg text-on-surface tabular-nums">3</span>
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-i18n="kpiQuotaUnit">of 5 items remaining</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" data-i18n="kpiActiveLabel">Active Requests</h2>
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">shopping_bag</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span id="active-requests-count" class="font-headline text-headline-lg text-on-surface tabular-nums">2</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-i18n="kpiActiveUnit">Ready for locker assignment</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant" data-i18n="kpiPickupLabel">Next Pickup Slot</h2>
+              <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">schedule</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-i18n="kpiPickupTime">Today, 2:30 PM</span>
+              <span class="font-mono text-mono-md text-secondary bg-secondary-container px-2 py-0.5 rounded-full tabular-nums" data-i18n="kpiLocker">Locker B2</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Category Filter Chips & Size Selector -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2" aria-label="Catalog Filters">
+          <div id="category-filters" class="flex flex-wrap items-center gap-2">
+            <button data-category="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-1.5 bg-primary text-on-primary px-3.5 py-1.5 rounded-full font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n="catAll">All Items (6)</span>
+            </button>
+
+            <button data-category="formal" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-full font-label text-label-md hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">work</span>
+              <span data-design-text-token="label-md" data-i18n="catFormal">Formal &amp; Academic</span>
+            </button>
+
+            <button data-category="winter" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-full font-label text-label-md hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">ac_unit</span>
+              <span data-design-text-token="label-md" data-i18n="catWinter">Winter Outerwear</span>
+            </button>
+
+            <button data-category="casual" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-full font-label text-label-md hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">apparel</span>
+              <span data-design-text-token="label-md" data-i18n="catCasual">Everyday Casual</span>
+            </button>
+
+            <button data-category="accessories" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-full font-label text-label-md hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">backpack</span>
+              <span data-design-text-token="label-md" data-i18n="catAccessories">Accessories</span>
+            </button>
+          </div>
+
+          <!-- Size Filter Select -->
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="size-filter" class="font-label text-label-md text-on-surface-variant" data-i18n="sizeLabel">Size:</label>
+            <select id="size-filter" class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="all" data-i18n="sizeAll">All Sizes</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="One Size">One Size</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Clothing Catalog Grid -->
+        <section id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch" aria-label="Clothing Items">
+
+          <!-- Item 1 -->
+          <article data-category="formal" data-size="M" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="bg-surface-container-low rounded p-4 flex items-center justify-between">
+                <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">dry_cleaning</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full" data-i18n="condLikeNew">Like New</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-lowest border border-outline-variant px-2 py-0.5 rounded tabular-nums">M</span>
+                </div>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n="item1Title">Navy Wool Academic Blazer</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-i18n="item1Meta">Formal &amp; Academic • 2 available</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="item1Desc">Tailored single-breasted blazer, freshly dry-cleaned for capstone presentations and interviews.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">BOC-104</span>
+              <button type="button" class="request-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" data-item-name="Navy Wool Academic Blazer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg" data-i18n="btnRequest">Request Item</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 2 -->
+          <article data-category="winter" data-size="L" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="bg-surface-container-low rounded p-4 flex items-center justify-between">
+                <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">checkroom</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full" data-i18n="condLikeNew">Like New</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-lowest border border-outline-variant px-2 py-0.5 rounded tabular-nums">L</span>
+                </div>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n="item2Title">Charcoal Winter Parka</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-i18n="item2Meta">Winter Outerwear • 1 available</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="item2Desc">Insulated water-resistant winter coat with detachable hood and zippered inner pocket.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">BOC-118</span>
+              <button type="button" class="request-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" data-item-name="Quilted Charcoal Winter Parka">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg" data-i18n="btnRequest">Request Item</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 3 -->
+          <article data-category="formal" data-size="S" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="bg-surface-container-low rounded p-4 flex items-center justify-between">
+                <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">apparel</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface bg-surface-container-high px-2.5 py-0.5 rounded-full" data-i18n="condGentlyUsed">Gently Used</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-lowest border border-outline-variant px-2 py-0.5 rounded tabular-nums">S</span>
+                </div>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n="item3Title">Crisp White Oxford Shirt</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-i18n="item3Meta">Formal &amp; Academic • 4 available</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="item3Desc">100% breathable cotton button-down shirt, laundered and pressed for daily campus wear.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">BOC-129</span>
+              <button type="button" class="request-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" data-item-name="Crisp White Oxford Shirt">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg" data-i18n="btnRequest">Request Item</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 4 -->
+          <article data-category="casual" data-size="M" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="bg-surface-container-low rounded p-4 flex items-center justify-between">
+                <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">styler</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full" data-i18n="condLikeNew">Like New</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-lowest border border-outline-variant px-2 py-0.5 rounded tabular-nums">M</span>
+                </div>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n="item4Title">Soft Teal Cotton Cardigan</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-i18n="item4Meta">Everyday Casual • 3 available</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="item4Desc">Lightweight knit cardigan ideal for air-conditioned lecture halls and study lounges.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">BOC-142</span>
+              <button type="button" class="request-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" data-item-name="Soft Teal Cotton Cardigan">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg" data-i18n="btnRequest">Request Item</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 5 -->
+          <article data-category="formal" data-size="L" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="bg-surface-container-low rounded p-4 flex items-center justify-between">
+                <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">iron</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface bg-surface-container-high px-2.5 py-0.5 rounded-full" data-i18n="condGentlyUsed">Gently Used</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-lowest border border-outline-variant px-2 py-0.5 rounded tabular-nums">L</span>
+                </div>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n="item5Title">Tailored Slate Chino Trousers</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-i18n="item5Meta">Formal &amp; Academic • 2 available</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="item5Desc">Classic straight-fit cotton twill trousers, hemmed and ready for campus or career fair use.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">BOC-156</span>
+              <button type="button" class="request-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" data-item-name="Tailored Slate Chino Trousers">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg" data-i18n="btnRequest">Request Item</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 6 -->
+          <article data-category="accessories" data-size="One Size" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="bg-surface-container-low rounded p-4 flex items-center justify-between">
+                <div class="w-12 h-12 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">backpack</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full" data-i18n="condLikeNew">Like New</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-lowest border border-outline-variant px-2 py-0.5 rounded tabular-nums">One Size</span>
+                </div>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n="item6Title">Campus Laptop Backpack</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-i18n="item6Meta">Accessories • 1 available</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="item6Desc">Padded 15-inch laptop compartment with water-repellent navy canvas exterior.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">BOC-173</span>
+              <button type="button" class="request-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" data-item-name="Campus Laptop Backpack">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg" data-i18n="btnRequest">Request Item</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Empty Filter State (Hidden by default) -->
+        <div id="empty-state" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-10 text-center flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[36px] text-outline" aria-hidden="true">search_off</span>
+          <p class="font-headline text-headline-sm text-on-surface" data-i18n="emptyTitle">No matching items found</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-i18n="emptyDesc">Try clearing your search or selecting another category.</p>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="request-toast" role="status" aria-live="polite" class="fixed bottom-5 end-5 z-50 hidden bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-md shadow-lg items-center gap-3">
+    <span class="material-symbols-outlined text-[20px] text-secondary-container" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-body text-body-md">Item added to your private pickup request.</span>
+  </div>
+
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          brandTitle: "PMU BoC-MS",
+          brandSubtitle: "Bank of Clothes",
+          roleLabel: "Beneficiary Portal",
+          roleVerified: "PMU",
+          navCatalog: "Browse Catalog",
+          navRequests: "My Requests",
+          navPickups: "Pickup Schedule",
+          navOtherPortals: "Other Portals",
+          navDonate: "Donate Clothing",
+          navStaff: "Staff Inventory",
+          privacyFooterTitle: "Private Locker Pickup",
+          privacyFooterDesc: "Student Affairs Wing B • Ground Floor",
+          searchPlaceholder: "Search blazers, jackets, sizes...",
+          privateBadge: "Private Mode",
+          userName: "Noura Al-Qahtani",
+          userMeta: "ID 202301482",
+          heroEyebrow: "PMU Student & Visitor Support",
+          heroTitle: "Available Clothing Catalog",
+          heroDesc: "Browse freshly inspected garments donated by the PMU community. Select items you need and reserve a private locker pickup slot at your convenience.",
+          illusTitle: "Quality Inspected",
+          illusDesc: "Cleaned, pressed, and packed discreetly for pickup.",
+          kpiQuotaLabel: "Monthly Fair Quota",
+          kpiQuotaUnit: "of 5 items remaining",
+          kpiActiveLabel: "Active Requests",
+          kpiActiveUnit: "Ready for locker assignment",
+          kpiPickupLabel: "Next Pickup Slot",
+          kpiPickupTime: "Today, 2:30 PM",
+          kpiLocker: "Locker B2",
+          catAll: "All Items (6)",
+          catFormal: "Formal & Academic",
+          catWinter: "Winter Outerwear",
+          catCasual: "Everyday Casual",
+          catAccessories: "Accessories",
+          sizeLabel: "Size:",
+          sizeAll: "All Sizes",
+          condLikeNew: "Like New",
+          condGentlyUsed: "Gently Used",
+          btnRequest: "Request Item",
+          btnRequested: "Requested",
+          item1Title: "Navy Wool Academic Blazer",
+          item1Meta: "Formal & Academic • 2 available",
+          item1Desc: "Tailored single-breasted blazer, freshly dry-cleaned for capstone presentations and interviews.",
+          item2Title: "Quilted Charcoal Winter Parka",
+          item2Meta: "Winter Outerwear • 1 available",
+          item2Desc: "Insulated water-resistant winter coat with detachable hood and zippered inner pocket.",
+          item3Title: "Crisp White Oxford Shirt",
+          item3Meta: "Formal & Academic • 4 available",
+          item3Desc: "100% breathable cotton button-down shirt, laundered and pressed for daily campus wear.",
+          item4Title: "Soft Teal Cotton Cardigan",
+          item4Meta: "Everyday Casual • 3 available",
+          item4Desc: "Lightweight knit cardigan ideal for air-conditioned lecture halls and study lounges.",
+          item5Title: "Tailored Slate Chino Trousers",
+          item5Meta: "Formal & Academic • 2 available",
+          item5Desc: "Classic straight-fit cotton twill trousers, hemmed and ready for campus or career fair use.",
+          item6Title: "Campus Laptop Backpack",
+          item6Meta: "Accessories • 1 available",
+          item6Desc: "Padded 15-inch laptop compartment with water-repellent navy canvas exterior.",
+          emptyTitle: "No matching items found",
+          emptyDesc: "Try clearing your search or selecting another category."
+        },
+        ar: {
+          brandTitle: "بنك الملابس PMU",
+          brandSubtitle: "نظام إدارة التبرعات",
+          roleLabel: "بوابة المستفيدين",
+          roleVerified: "PMU",
+          navCatalog: "تصفح الكتالوج",
+          navRequests: "طلباتي",
+          navPickups: "مواعيد الاستلام",
+          navOtherPortals: "بوابات أخرى",
+          navDonate: "تبرع بالملابس",
+          navStaff: "إدارة المخزون",
+          privacyFooterTitle: "استلام خاص من الخزانة",
+          privacyFooterDesc: "شؤون الطلاب • الجناح ب • الدور الأرضي",
+          searchPlaceholder: "ابحث عن سترة، معطف، مقاس...",
+          privateBadge: "الوضع الخاص",
+          userName: "نورة القحطاني",
+          userMeta: "الرقم الجامعي 202301482",
+          heroEyebrow: "دعم طلاب وزوار جامعة الأمير محمد بن فهد",
+          heroTitle: "كتالوج الملابس المتاحة",
+          heroDesc: "تصفح الملابس المفحوصة والمقدمة من مجتمع الجامعة. اختر القطع المناسبة لك واحجز موعد استلام خاص بكل سرية.",
+          illusTitle: "فحص وجودة معتمدة",
+          illusDesc: "تم تنظيفها وكيها وتغليفها بسرية تامة.",
+          kpiQuotaLabel: "الحصة الشهرية العادلة",
+          kpiQuotaUnit: "من 5 قطع متبقية",
+          kpiActiveLabel: "الطلبات النشطة",
+          kpiActiveUnit: "جاهزة لتخصيص الخزانة",
+          kpiPickupLabel: "موعد الاستلام القادم",
+          kpiPickupTime: "اليوم، 2:30 مساءً",
+          kpiLocker: "خزانة B2",
+          catAll: "الكل (6)",
+          catFormal: "رسمي وأكاديمي",
+          catWinter: "ملابس شتوية",
+          catCasual: "يومي مريح",
+          catAccessories: "إكسسوارات",
+          sizeLabel: "المقاس:",
+          sizeAll: "جميع المقاسات",
+          condLikeNew: "كالجديد",
+          condGentlyUsed: "مستخدم بلطف",
+          btnRequest: "طلب القطعة",
+          btnRequested: "تم الطلب",
+          item1Title: "بليزر صوف كحلي أكاديمي",
+          item1Meta: "رسمي وأكاديمي • متوفر 2",
+          item1Desc: "سترة رسمية مفصلة ونظيفة تماماً، مناسبة لعروض التخرج والمقابلات الشخصية.",
+          item2Title: "معطف شتوي مبطن رمادي داكن",
+          item2Meta: "ملابس شتوية • متوفر 1",
+          item2Desc: "معطف شتوي مقاوم للماء ببطانة دافئة وغطاء رأس قابل للفصل.",
+          item3Title: "قميص أكسفورد أبيض قطني",
+          item3Meta: "رسمي وأكاديمي • متوفر 4",
+          item3Desc: "قميص قطني مريح 100% مغسول ومكوي جاهز للاستخدام الجامعي اليومي.",
+          item4Title: "كارديغان قطني بلون تيل ناعم",
+          item4Meta: "يومي مريح • متوفر 3",
+          item4Desc: "سترة خفيفة مثالية لقاعات المحاضرات المكيفة ومناطق الدراسة.",
+          item5Title: "بنطال تشينو رمادي مفصل",
+          item5Meta: "رسمي وأكاديمي • متوفر 2",
+          item5Desc: "بنطال قطني كلاسيكي أنيق مناسب للدوام الجامعي ومعارض التوظيف.",
+          item6Title: "حقيبة ظهر جامعية للحاسوب",
+          item6Meta: "إكسسوارات • متوفر 1",
+          item6Desc: "حقيبة مبطنة لحاسوب 15 بوصة بخامة قماشية كحلية مقاومة للرطوبة.",
+          emptyTitle: "لا توجد قطع مطابقة",
+          emptyDesc: "جرب مسح البحث أو اختيار تصنيف آخر."
+        }
+      };
+
+      let currentLang = "en";
+      let activeCategory = "all";
+      let activeSize = "all";
+      let searchQuery = "";
+      let quotaRemaining = 3;
+      let activeRequests = 2;
+
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("lang-toggle");
+      const langLabel = document.getElementById("lang-label");
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const menuToggle = document.getElementById("menu-toggle");
+      const searchInput = document.getElementById("catalog-search");
+      const sizeFilter = document.getElementById("size-filter");
+      const filterChips = document.querySelectorAll(".filter-chip");
+      const cards = document.querySelectorAll(".catalog-card");
+      const emptyState = document.getElementById("empty-state");
+      const toast = document.getElementById("request-toast");
+      const toastMsg = document.getElementById("toast-message");
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        htmlEl.setAttribute("lang", lang);
+        htmlEl.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        langLabel.textContent = lang === "ar" ? "English" : "العربية";
+
+        const dict = translations[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+      }
+
+      langToggle.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "ar" : "en");
+      });
+
+      function toggleDrawer(open) {
+        if (open) {
+          sidebar.classList.remove("-translate-x-full", "rtl:translate-x-full");
+          backdrop.classList.remove("hidden");
+        } else {
+          sidebar.classList.add("-translate-x-full", "rtl:translate-x-full");
+          backdrop.classList.add("hidden");
+        }
+      }
+
+      menuToggle.addEventListener("click", () => toggleDrawer(true));
+      backdrop.addEventListener("click", () => toggleDrawer(false));
+
+      function filterCards() {
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          const size = card.getAttribute("data-size");
+          const text = card.textContent.toLowerCase();
+          const matchCat = activeCategory === "all" || cat === activeCategory;
+          const matchSize = activeSize === "all" || size === activeSize;
+          const matchSearch = !searchQuery || text.includes(searchQuery);
+
+          if (matchCat && matchSize && matchSearch) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        emptyState.classList.toggle("hidden", visibleCount > 0);
+        emptyState.classList.toggle("flex", visibleCount === 0);
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCategory = chip.getAttribute("data-category");
+          filterChips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute("aria-pressed", String(isSelected));
+            c.classList.toggle("bg-primary", isSelected);
+            c.classList.toggle("text-on-primary", isSelected);
+            c.classList.toggle("bg-surface-container-lowest", !isSelected);
+            c.classList.toggle("text-on-surface", !isSelected);
+            c.classList.toggle("border", !isSelected);
+            c.classList.toggle("border-outline-variant", !isSelected);
+          });
+          filterCards();
+        });
+      });
+
+      sizeFilter.addEventListener("change", (e) => {
+        activeSize = e.target.value;
+        filterCards();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        filterCards();
+      });
+
+      let toastTimer;
+      document.querySelectorAll(".request-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled || quotaRemaining <= 0) return;
+          btn.disabled = true;
+          btn.classList.remove("bg-primary", "hover:bg-primary-container");
+          btn.classList.add("bg-secondary", "text-on-secondary");
+          const labelSpan = btn.querySelector("[data-i18n]");
+          if (labelSpan) {
+            labelSpan.setAttribute("data-i18n", "btnRequested");
+            labelSpan.textContent = translations[currentLang].btnRequested;
+          }
+          quotaRemaining--;
+          activeRequests++;
+          document.getElementById("quota-remaining").textContent = String(quotaRemaining);
+          document.getElementById("active-requests-count").textContent = String(activeRequests);
+          document.getElementById("sidebar-request-badge").textContent = String(activeRequests);
+
+          toastMsg.textContent = currentLang === "ar"
+            ? "تمت إضافة القطعة إلى طلب الاستلام الخاص بك."
+            : "Added to your private pickup request.";
+          toast.classList.remove("hidden");
+          toast.classList.add("flex");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.add("hidden");
+            toast.classList.remove("flex");
+          }, 3000);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

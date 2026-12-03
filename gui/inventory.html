@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management — PMU Bank of Clothes Management System (BoC-MS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#1B365D',
+        'brand-teal': '#2A9D8F',
+        'primary': '#002046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B365D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#006A60',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B4FFF2',
+        'on-secondary-container': '#003731',
+        'tertiary': '#321C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDE',
+        'on-tertiary-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8FAFC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'surface-container-highest': '#D3DCE8',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EC',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AEC7F7',
+        'shadow': '#0B1C30',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[dir="rtl"] body {
+      font-family: "IBM Plex Sans Arabic", "Instrument Sans", sans-serif;
+    }
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-display {
+      font-family: "IBM Plex Sans Arabic", "Mulish", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-scrim/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Shell Parity) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 start-0 z-40 w-64 bg-surface-container-lowest border-e border-outline-variant min-h-[1024px] flex flex-col justify-between transform -translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline-variant">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4.5C12 3.67157 12.6716 3 13.5 3C14.3284 3 15 3.67157 15 4.5C15 5.15 14.58 5.7 14 5.91V7.2L20.4 11.47C21.05 11.9 20.74 12.92 19.96 12.92H4.04C3.26 12.92 2.95 11.9 3.6 11.47L10 7.2V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M6 13V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-on-surface leading-tight truncate" data-i18n="brandTitle">PMU BoC-MS</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-i18n="brandSubtitle">Bank of Clothes</p>
+          </div>
+        </div>
+
+        <!-- Role Indicator -->
+        <div class="px-4 pt-5 pb-2">
+          <div class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span class="font-label text-label-md text-on-surface truncate" data-i18n="roleLabel">Staff Portal</span>
+            </div>
+            <span class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full shrink-0">Admin</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="px-3 py-3 flex flex-col gap-1" aria-label="Primary Navigation">
+          <a href="catalog.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+            <span data-i18n="navCatalog">Browse Catalog</span>
+          </a>
+          <a href="donate.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span data-i18n="navDonate">Donate Clothing</span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+          <p class="px-3 py-1 font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-i18n="navStaffSection">Staff Operations</p>
+
+          <a href="#inventory" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="navStaff">Inventory Management</span>
+          </a>
+          <a href="donate.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+              <span data-i18n="navIncoming">Incoming Donations</span>
+            </span>
+            <span class="font-mono text-label-sm bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full tabular-nums">5</span>
+          </a>
+          <a href="request-distribution.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+            <span data-i18n="navLockers">Locker Assignments</span>
+          </a>
+          <a href="sign-in.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span>Sign Out</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Storage Facility Footer -->
+      <div class="p-4 border-t border-outline-variant bg-surface">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0" aria-hidden="true">warehouse</span>
+          <div>
+            <p class="font-label text-label-md text-on-surface" data-i18n="facilityTitle">Wing B Storage Hub</p>
+            <p class="font-body text-body-sm text-on-surface-variant text-balance" data-i18n="facilityDesc">Racks A–D • Climate Controlled</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar (Shell Parity) -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="menu-toggle" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex items-center w-full max-w-md">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute start-3 pointer-events-none">search</span>
+            <input id="inv-search" type="search" placeholder="Search by Item ID, name, or shelf location..." data-i18n-placeholder="searchPlaceholder" class="w-full bg-surface border border-outline-variant rounded ps-10 pe-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="lang-toggle" type="button" class="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant text-on-surface px-3 py-1.5 rounded font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" aria-label="Switch language between English and Arabic">
+            <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">translate</span>
+            <span id="lang-label">العربية</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 ps-2 border-s border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              SA
+            </div>
+            <div class="hidden sm:block text-start">
+              <p class="font-label text-label-md text-on-surface leading-tight" data-i18n="userName">Sara Al-Dosari</p>
+              <p class="font-body text-body-sm text-on-surface-variant leading-tight" data-i18n="userMeta">Inventory Coordinator</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Page Title & Primary Action -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface" data-i18n="pageTitle">
+              Inventory Management
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-i18n="pageDesc">
+              Track garment stock levels, shelf locations, reservations, and condition audits.
+            </p>
+          </div>
+
+          <button id="btn-add-item" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" data-i18n="btnAddItem">Add New Inventory Item</span>
+          </button>
+        </section>
+
+        <!-- 4 Summary KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch" aria-label="Inventory Summary">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpiTotal">Total Items</h2>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">inventory_2</span>
+            </header>
+            <p id="kpi-total-val" class="font-headline text-headline-lg text-on-surface tabular-nums">148</p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpiAvailable">Available Items</h2>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+            </header>
+            <p id="kpi-avail-val" class="font-headline text-headline-lg text-on-surface tabular-nums">119</p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpiReserved">Reserved Items</h2>
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">lock_clock</span>
+            </header>
+            <p id="kpi-res-val" class="font-headline text-headline-lg text-on-surface tabular-nums">29</p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpiLowStock">Low Stock Items</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">warning</span>
+            </header>
+            <p id="kpi-low-val" class="font-headline text-headline-lg text-warning tabular-nums">6</p>
+          </article>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-wrap items-center gap-3" aria-label="Inventory Filters">
+          <div class="flex items-center gap-1.5 text-on-surface-variant pe-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">filter_list</span>
+            <span class="font-label text-label-md" data-i18n="filtersLabel">Filters:</span>
+          </div>
+
+          <select id="filter-category" aria-label="Filter by category" class="bg-surface border border-outline-variant rounded px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="all" data-i18n="optAllCat">All Categories</option>
+            <option value="Shirts">Shirts</option>
+            <option value="Trousers">Trousers</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+
+          <select id="filter-size" aria-label="Filter by size" class="bg-surface border border-outline-variant rounded px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="all" data-i18n="optAllSize">All Sizes</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="One Size">One Size</option>
+          </select>
+
+          <select id="filter-gender" aria-label="Filter by gender" class="bg-surface border border-outline-variant rounded px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="all" data-i18n="optAllGender">All Genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Unisex">Unisex</option>
+          </select>
+
+          <select id="filter-condition" aria-label="Filter by condition" class="bg-surface border border-outline-variant rounded px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="all" data-i18n="optAllCond">All Conditions</option>
+            <option value="New">New</option>
+            <option value="Excellent">Excellent</option>
+            <option value="Good">Good</option>
+          </select>
+        </section>
+
+        <!-- Inventory Table Card -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colId">Item ID</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colName">Clothing Item Name</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colCat">Category</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colSize">Size</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colGender">Gender</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colSeason">Season</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colCond">Condition</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap text-end" data-i18n="colTotal">Total</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap text-end" data-i18n="colAvail">Avail.</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap text-end" data-i18n="colRes">Res.</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colShelf">Shelf</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap" data-i18n="colStatus">Status</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap text-end" data-i18n="colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody" class="divide-y divide-outline-variant">
+                <!-- Rows rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Action Modal (Add / Edit / Adjust Stock / Retire Damaged Item) -->
+  <div id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-scrim/40 p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg w-full max-w-md p-6 flex flex-col gap-5">
+      <header class="flex items-center justify-between gap-3 border-b border-outline-variant pb-3">
+        <h2 id="modal-title" class="font-headline text-headline-sm text-on-surface">Manage Item</h2>
+        <button id="modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="modal-form" class="flex flex-col gap-4">
+        <div id="modal-fields" class="flex flex-col gap-4"></div>
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-outline-variant">
+          <button id="modal-cancel" type="button" class="bg-surface-container-lowest text-primary border border-outline-variant px-4 py-2 rounded font-label text-label-md hover:bg-surface-container-low">Cancel</button>
+          <button id="modal-submit" type="submit" class="bg-primary text-on-primary px-4 py-2 rounded font-label text-label-md hover:bg-primary-container">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const inventoryData = [
+        { id: "INV-104", name: "Navy Wool Academic Blazer", category: "Jackets", size: "M", gender: "Unisex", season: "All-Season", condition: "Excellent", total: 14, available: 10, reserved: 4, shelf: "Rack A-04", status: "Available" },
+        { id: "INV-118", name: "Charcoal Winter Parka", category: "Jackets", size: "L", gender: "Male", season: "Winter", condition: "New", total: 5, available: 2, reserved: 3, shelf: "Rack B-02", status: "Low Stock" },
+        { id: "INV-129", name: "Crisp White Oxford Shirt", category: "Shirts", size: "S", gender: "Unisex", season: "All-Season", condition: "Excellent", total: 24, available: 18, reserved: 6, shelf: "Bin C-11", status: "Available" },
+        { id: "INV-142", name: "Tailored Slate Chino Trousers", category: "Trousers", size: "M", gender: "Male", season: "All-Season", condition: "Good", total: 16, available: 12, reserved: 4, shelf: "Rack A-09", status: "Available" },
+        { id: "INV-156", name: "Formal Pleated Maxi Dress", category: "Dresses", size: "M", gender: "Female", season: "Spring/Fall", condition: "Excellent", total: 3, available: 1, reserved: 2, shelf: "Rack D-01", status: "Low Stock" },
+        { id: "INV-173", name: "Campus Laptop Backpack", category: "Accessories", size: "One Size", gender: "Unisex", season: "All-Season", condition: "New", total: 4, available: 0, reserved: 4, shelf: "Shelf E-03", status: "Out of Stock" },
+        { id: "INV-188", name: "Black Leather Dress Shoes", category: "Shoes", size: "L", gender: "Male", season: "All-Season", condition: "Good", total: 8, available: 6, reserved: 2, shelf: "Shelf F-05", status: "Available" }
+      ];
+
+      const translations = {
+        en: {
+          brandTitle: "PMU BoC-MS",
+          brandSubtitle: "Bank of Clothes",
+          roleLabel: "Staff Portal",
+          navCatalog: "Browse Catalog",
+          navDonate: "Donate Clothing",
+          navStaffSection: "Staff Operations",
+          navStaff: "Inventory Management",
+          navIncoming: "Incoming Donations",
+          navLockers: "Locker Assignments",
+          facilityTitle: "Wing B Storage Hub",
+          facilityDesc: "Racks A–D • Climate Controlled",
+          searchPlaceholder: "Search by Item ID, name, or shelf location...",
+          userName: "Sara Al-Dosari",
+          userMeta: "Inventory Coordinator",
+          pageTitle: "Inventory Management",
+          pageDesc: "Track garment stock levels, shelf locations, reservations, and condition audits.",
+          btnAddItem: "Add New Inventory Item",
+          kpiTotal: "Total Items",
+          kpiAvailable: "Available Items",
+          kpiReserved: "Reserved Items",
+          kpiLowStock: "Low Stock Items",
+          filtersLabel: "Filters:",
+          optAllCat: "All Categories",
+          optAllSize: "All Sizes",
+          optAllGender: "All Genders",
+          optAllCond: "All Conditions",
+          colId: "Item ID",
+          colName: "Clothing Item Name",
+          colCat: "Category",
+          colSize: "Size",
+          colGender: "Gender",
+          colSeason: "Season",
+          colCond: "Condition",
+          colTotal: "Total",
+          colAvail: "Avail.",
+          colRes: "Res.",
+          colShelf: "Shelf",
+          colStatus: "Status",
+          colActions: "Actions"
+        },
+        ar: {
+          brandTitle: "بنك الملابس PMU",
+          brandSubtitle: "نظام إدارة التبرعات",
+          roleLabel: "بوابة الموظفين",
+          navCatalog: "تصفح الكتالوج",
+          navDonate: "تبرع بالملابس",
+          navStaffSection: "عمليات الموظفين",
+          navStaff: "إدارة المخزون",
+          navIncoming: "التبرعات الواردة",
+          navLockers: "تخصيص الخزائن",
+          facilityTitle: "مستودع الجناح ب",
+          facilityDesc: "الرفوف A–D • تحكم مناخي",
+          searchPlaceholder: "ابحث برقم القطعة أو الاسم أو موقع الرف...",
+          userName: "سارة الدوسري",
+          userMeta: "منسقة المخزون",
+          pageTitle: "إدارة المخزون",
+          pageDesc: "متابعة مستويات توفر الملابس، مواقع الرفوف، الحجوزات، وفحص الحالة.",
+          btnAddItem: "إضافة قطعة جديدة",
+          kpiTotal: "إجمالي القطع",
+          kpiAvailable: "القطع المتاحة",
+          kpiReserved: "القطع المحجوزة",
+          kpiLowStock: "مخزون منخفض",
+          filtersLabel: "تصفية:",
+          optAllCat: "جميع التصنيفات",
+          optAllSize: "جميع المقاسات",
+          optAllGender: "جميع الفئات",
+          optAllCond: "جميع الحالات",
+          colId: "الرقم",
+          colName: "اسم القطعة",
+          colCat: "التصنيف",
+          colSize: "المقاس",
+          colGender: "الفئة",
+          colSeason: "الموسم",
+          colCond: "الحالة",
+          colTotal: "الإجمالي",
+          colAvail: "المتاح",
+          colRes: "المحجوز",
+          colShelf: "الرف",
+          colStatus: "الحالة",
+          colActions: "إجراءات"
+        }
+      };
+
+      const tbody = document.getElementById("inventory-tbody");
+      const searchInput = document.getElementById("inv-search");
+      const fCat = document.getElementById("filter-category");
+      const fSize = document.getElementById("filter-size");
+      const fGender = document.getElementById("filter-gender");
+      const fCond = document.getElementById("filter-condition");
+
+      function getStatusBadge(status) {
+        if (status === "Available") return "bg-success-container text-on-success-container";
+        if (status === "Low Stock") return "bg-warning-container text-on-warning-container";
+        return "bg-error-container text-on-error-container";
+      }
+
+      function renderTable() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = inventoryData.filter((item) => {
+          const matchQ = !q || item.id.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.shelf.toLowerCase().includes(q);
+          const matchCat = fCat.value === "all" || item.category === fCat.value;
+          const matchSize = fSize.value === "all" || item.size === fSize.value;
+          const matchGender = fGender.value === "all" || item.gender === fGender.value;
+          const matchCond = fCond.value === "all" || item.condition === fCond.value;
+          return matchQ && matchCat && matchSize && matchGender && matchCond;
+        });
+
+        tbody.innerHTML = filtered.map((item) => `
+          <tr class="hover:bg-surface transition-colors duration-state-change">
+            <td class="px-4 py-3 font-mono text-mono-md text-primary whitespace-nowrap tabular-nums">${item.id}</td>
+            <td class="px-4 py-3 font-label text-label-md text-on-surface whitespace-nowrap">${item.name}</td>
+            <td class="px-4 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap">${item.category}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface whitespace-nowrap tabular-nums">${item.size}</td>
+            <td class="px-4 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap">${item.gender}</td>
+            <td class="px-4 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap">${item.season}</td>
+            <td class="px-4 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap">${item.condition}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-end whitespace-nowrap tabular-nums">${item.total}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface text-end whitespace-nowrap tabular-nums">${item.available}</td>
+            <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant text-end whitespace-nowrap tabular-nums">${item.reserved}</td>
+            <td class="px-4 py-3 font-mono text-body-sm text-on-surface-variant whitespace-nowrap">${item.shelf}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ${getStatusBadge(item.status)}">${item.status}</span>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap text-end">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="openModal('edit', '${item.id}')" title="Edit Item" aria-label="Edit ${item.name}" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" onclick="openModal('stock', '${item.id}')" title="Adjust Stock" aria-label="Adjust stock for ${item.name}" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                </button>
+                <button type="button" onclick="openModal('retire', '${item.id}')" title="Retire Damaged Item" aria-label="Retire damaged ${item.name}" class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_sweep</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      [searchInput, fCat, fSize, fGender, fCond].forEach((el) => {
+        el.addEventListener("input", renderTable);
+        el.addEventListener("change", renderTable);
+      });
+
+      const modal = document.getElementById("action-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalFields = document.getElementById("modal-fields");
+      const modalSubmit = document.getElementById("modal-submit");
+      const modalForm = document.getElementById("modal-form");
+
+      window.openModal = function (mode, itemId) {
+        const item = inventoryData.find((i) => i.id === itemId);
+        modalFields.innerHTML = "";
+        modalSubmit.className = "bg-primary text-on-primary px-4 py-2 rounded font-label text-label-md hover:bg-primary-container";
+
+        if (mode === "add") {
+          modalTitle.textContent = "Add New Inventory Item";
+          modalSubmit.textContent = "Add Item";
+          modalFields.innerHTML = `
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Item Name</span><input type="text" required placeholder="e.g., Navy Cotton Shirt" class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-body text-body-md"></label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Quantity</span><input type="number" min="1" value="5" required class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-mono text-mono-md"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Shelf Location</span><input type="text" required placeholder="Rack A-05" class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-mono text-mono-md"></label>
+            </div>`;
+        } else if (mode === "edit" && item) {
+          modalTitle.textContent = `Edit ${item.id}`;
+          modalSubmit.textContent = "Save Changes";
+          modalFields.innerHTML = `
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Item Name</span><input type="text" value="${item.name}" required class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-body text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Shelf Location</span><input type="text" value="${item.shelf}" required class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-mono text-mono-md"></label>`;
+        } else if (mode === "stock" && item) {
+          modalTitle.textContent = `Adjust Stock — ${item.id}`;
+          modalSubmit.textContent = "Update Stock";
+          modalFields.innerHTML = `
+            <p class="font-body text-body-md text-on-surface-variant">${item.name} (Current Available: ${item.available})</p>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">New Available Quantity</span><input type="number" min="0" value="${item.available}" required class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-mono text-mono-md"></label>`;
+        } else if (mode === "retire" && item) {
+          modalTitle.textContent = `Retire Damaged Item — ${item.id}`;
+          modalSubmit.textContent = "Confirm Retirement";
+          modalSubmit.className = "bg-error text-on-error px-4 py-2 rounded font-label text-label-md hover:opacity-90";
+          modalFields.innerHTML = `
+            <p class="font-body text-body-md text-on-surface-variant">Removing damaged stock for <strong>${item.name}</strong>.</p>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Reason for Retirement (Required)</span><textarea rows="3" required placeholder="Describe damage or wear (e.g., torn seam, permanent stain)..." class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 font-body text-body-md"></textarea></label>`;
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      document.getElementById("btn-add-item").addEventListener("click", () => window.openModal("add"));
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-cancel").addEventListener("click", closeModal);
+      modalForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        closeModal();
+      });
+
+      let currentLang = "en";
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("lang-toggle");
+      const langLabel = document.getElementById("lang-label");
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const menuToggle = document.getElementById("menu-toggle");
+
+      langToggle.addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "ar" : "en";
+        htmlEl.setAttribute("lang", currentLang);
+        htmlEl.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+        langLabel.textContent = currentLang === "ar" ? "English" : "العربية";
+        const dict = translations[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+      });
+
+      function toggleDrawer(open) {
+        if (open) {
+          sidebar.classList.remove("-translate-x-full", "rtl:translate-x-full");
+          backdrop.classList.remove("hidden");
+        } else {
+          sidebar.classList.add("-translate-x-full", "rtl:translate-x-full");
+          backdrop.classList.add("hidden");
+        }
+      }
+      menuToggle.addEventListener("click", () => toggleDrawer(true));
+      backdrop.addEventListener("click", () => toggleDrawer(false));
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

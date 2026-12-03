@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verified — PMU Bank of Clothes Management System (BoC-MS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#1B365D',
+        'brand-teal': '#2A9D8F',
+        'primary': '#002046',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B365D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#006A60',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B4FFF2',
+        'on-secondary-container': '#003731',
+        'tertiary': '#321C00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDE',
+        'on-tertiary-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8FAFC',
+        'surface-dim': '#E2E8F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE4EF',
+        'surface-container-highest': '#D3DCE8',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EC',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#CBD5E1',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AEC7F7',
+        'shadow': '#0B1C30',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[dir="rtl"] body {
+      font-family: "IBM Plex Sans Arabic", "Instrument Sans", sans-serif;
+    }
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-display {
+      font-family: "IBM Plex Sans Arabic", "Mulish", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Minimal Auth Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 4.5C12 3.67157 12.6716 3 13.5 3C14.3284 3 15 3.67157 15 4.5C15 5.15 14.58 5.7 14 5.91V7.2L20.4 11.47C21.05 11.9 20.74 12.92 19.96 12.92H4.04C3.26 12.92 2.95 11.9 3.6 11.47L10 7.2V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M6 13V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p class="font-headline text-title-md text-on-surface leading-tight truncate" data-i18n="appName">PMU Bank of Clothes</p>
+        <p class="font-body text-body-sm text-on-surface-variant truncate" data-i18n="appSub">Management System (BoC-MS)</p>
+      </div>
+    </div>
+
+    <button id="lang-toggle" type="button" class="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant text-on-surface px-3 py-1.5 rounded font-label text-label-md hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change" aria-label="Switch language between English and Arabic">
+      <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">translate</span>
+      <span id="lang-label">العربية</span>
+    </button>
+  </header>
+
+  <!-- Main Verification Success Card -->
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <section class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-8 sm:p-10 text-center flex flex-col items-center gap-5">
+
+      <!-- Success Icon Badge -->
+      <div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mark_email_read</span>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-i18n="verifTitle">
+          Email Verified Successfully
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-i18n="verifDesc">
+          Your account is now active and ready to use. You can sign in to browse available clothing, submit donations, or schedule a private pickup.
+        </p>
+      </div>
+
+      <!-- Verified Account Summary Pill -->
+      <div class="w-full bg-surface-container-low border border-outline-variant rounded p-4 flex items-center justify-between gap-3 text-start">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">verified_user</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">noura.alqahtani@pmu.edu.sa</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="verifRole">PMU Student • Verified</p>
+          </div>
+        </div>
+        <span class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0" data-i18n="statusActive">Active</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="w-full flex flex-col gap-3 pt-2">
+        <a href="sign-in.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" data-i18n="btnContinue">Continue to Sign In</span>
+        </a>
+
+        <a href="catalog.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 bg-surface-container-lowest text-primary border border-outline-variant px-5 py-2.5 rounded font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" data-i18n="btnCatalog">Browse Clothing Catalog</span>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="py-4 px-6 text-center">
+    <p class="font-body text-body-sm text-on-surface-variant" data-i18n="footerCopy">
+      PMU Bank of Clothes Management System • Student Affairs &amp; Community Service
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          appName: "PMU Bank of Clothes",
+          appSub: "Management System (BoC-MS)",
+          verifTitle: "Email Verified Successfully",
+          verifDesc: "Your account is now active and ready to use. You can sign in to browse available clothing, submit donations, or schedule a private pickup.",
+          verifRole: "PMU Student • Verified",
+          statusActive: "Active",
+          btnContinue: "Continue to Sign In",
+          btnCatalog: "Browse Clothing Catalog",
+          footerCopy: "PMU Bank of Clothes Management System • Student Affairs & Community Service"
+        },
+        ar: {
+          appName: "بنك الملابس بجامعة الأمير محمد بن فهد",
+          appSub: "نظام إدارة التبرعات (BoC-MS)",
+          verifTitle: "تم تأكيد البريد الإلكتروني بنجاح",
+          verifDesc: "حسابك الآن مفعل وجاهز للاستخدام. يمكنك تسجيل الدخول لتصفح الملابس المتاحة، تقديم التبرعات، أو حجز موعد استلام خاص.",
+          verifRole: "طالبة في الجامعة • موثق",
+          statusActive: "مفعل",
+          btnContinue: "المتابعة لتسجيل الدخول",
+          btnCatalog: "تصفح كتالوج الملابس",
+          footerCopy: "نظام إدارة بنك الملابس PMU • شؤون الطلاب وخدمة المجتمع"
+        }
+      };
+
+      let currentLang = "en";
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById("lang-toggle");
+      const langLabel = document.getElementById("lang-label");
+
+      langToggle.addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "ar" : "en";
+        htmlEl.setAttribute("lang", currentLang);
+        htmlEl.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+        langLabel.textContent = currentLang === "ar" ? "English" : "العربية";
+        const dict = translations[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
